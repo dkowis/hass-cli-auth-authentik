@@ -1,0 +1,16 @@
+# Gives a check to PRs that build.yaml skips, because forge-policy requires a job named "Test ...".
+name: skipped-paths
+
+on:
+  pull_request:
+    # keep the same list as paths-ignore in build.yaml
+    paths:
+      - '**.md'
+      - 'docs/**'
+
+jobs:
+  skipped-paths:
+    name: Test skipped paths
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "build.yaml has nothing to do for these files."
